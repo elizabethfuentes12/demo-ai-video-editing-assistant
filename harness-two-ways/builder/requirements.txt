@@ -1,0 +1,3 @@
+strands-harness==0.3.4
+strands-agents[openai]==1.64.0
+strands-agents-evals==1.11.0

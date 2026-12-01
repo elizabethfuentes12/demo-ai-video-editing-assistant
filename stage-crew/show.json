@@ -1,0 +1,135 @@
+{
+  "title": "Influencer Strands Demo, re:Invent 2026 (2 Dec). Run of show without Box: two harness notebooks and the voice demo. DRAFT: edit budgets and points",
+  "acts": [
+    {
+      "id": "hook",
+      "title": "Opening: the harness makes it reliable",
+      "budget_s": 60,
+      "points": [
+        {
+          "id": "hook-reliable",
+          "text": "the model is not what makes an agent reliable, the harness around it is"
+        },
+        {
+          "id": "hook-promise",
+          "text": "I build an agent that turns a raw recording into a clean video and show the tests that tell me I can trust it"
+        }
+      ]
+    },
+    {
+      "id": "build",
+      "title": "Builder: the harness writes the code",
+      "budget_s": 180,
+      "points": [
+        {
+          "id": "build-harness",
+          "text": "the agent is built with create harness in a few lines"
+        },
+        {
+          "id": "build-skill",
+          "text": "it loads a skill with the editing recipe"
+        },
+        {
+          "id": "build-cost",
+          "text": "it writes new code on every run and you pay for it in tokens"
+        }
+      ]
+    },
+    {
+      "id": "toolbox",
+      "title": "Toolbox: the harness uses your tools",
+      "budget_s": 180,
+      "points": [
+        {
+          "id": "toolbox-tools",
+          "text": "you give it your own tools and it only decides what to keep"
+        },
+        {
+          "id": "toolbox-goalloop",
+          "text": "GoalLoop checks the result and sends the agent back when it fails"
+        },
+        {
+          "id": "toolbox-memory",
+          "text": "it remembers that I publish my videos vertical"
+        }
+      ]
+    },
+    {
+      "id": "prove",
+      "title": "How you check it: metrics and Strands Evals",
+      "budget_s": 120,
+      "points": [
+        {
+          "id": "prove-metrics",
+          "text": "every result carries metrics: loop cycles, tokens and tool calls"
+        },
+        {
+          "id": "prove-evals",
+          "text": "Strands Evals scores many runs with a check in code and a model judge"
+        },
+        {
+          "id": "prove-catch",
+          "text": "the judge caught the edit that kept the slate"
+        }
+      ]
+    },
+    {
+      "id": "voice",
+      "title": "The voice demo",
+      "budget_s": 150,
+      "points": [
+        {
+          "id": "voice-realtime",
+          "text": "a realtime agent listens the whole time on one open connection"
+        },
+        {
+          "id": "voice-speaks",
+          "text": "it answers out loud and stays quiet when you are not talking to it"
+        }
+      ]
+    },
+    {
+      "id": "close",
+      "title": "Close: QR to the repo",
+      "budget_s": 45,
+      "points": [
+        {
+          "id": "close-repo",
+          "text": "the QR code takes you to the open source repository"
+        },
+        {
+          "id": "close-spanish",
+          "text": "one closing line in Spanish"
+        }
+      ]
+    }
+  ],
+  "actions": {
+    "open_repo": {
+      "description": "open the project repository in Google Chrome",
+      "run": [
+        "/usr/bin/open",
+        "-a",
+        "Google Chrome",
+        "https://github.com/elizabethfuentes12/demo-ai-video-editing-assistant"
+      ]
+    },
+    "play_fallback_edit": {
+      "description": "play the pre-recorded clean cut of the toolbox notebook in QuickTime Player (fallback if the live demo fails)",
+      "run": [
+        "/usr/bin/open",
+        "-a",
+        "QuickTime Player",
+        "../harness-two-ways/toolbox/out/clean.mp4"
+      ]
+    },
+    "run_evals": {
+      "description": "run the fast code evals of the voice agents (seconds)",
+      "run": [
+        ".venv/bin/python",
+        "-m",
+        "evals.core_evals"
+      ]
+    }
+  }
+}

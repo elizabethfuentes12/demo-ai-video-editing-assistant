@@ -1,0 +1,7 @@
+.venv/
+out/
+.agent/
+__pycache__/
+.ipynb_checkpoints/
+media/
+node_modules/

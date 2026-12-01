@@ -1,0 +1,6 @@
+{
+  "private": true,
+  "description": "Pins the HyperFrames CLI and GSAP the talking-head-edit skill uses.",
+  "engines": { "node": ">=22" },
+  "devDependencies": { "hyperframes": "0.8.216", "gsap": "3.14.2" }
+}
