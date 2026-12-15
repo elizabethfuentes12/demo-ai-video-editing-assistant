@@ -5,7 +5,7 @@ A small BidiAgent that listens while you rehearse and keeps three things:
   - which key points you actually said (tool mark_covered, with the words you said),
   - how long each act took against its budget (measured by the code from the audio clock, not by the model).
 It tells you out loud when an act goes over budget (the code decides when, the agent says it). When you say
-"Crew, we are done" it writes out/report.json and prints the report.
+"Penelope, we are done" it writes out/report.json and prints the report.
 
     python rehearsal_coach.py --live
     python rehearsal_coach.py --replay rehearsal.m4a --budget-scale 0.1     # play a recording, budgets x0.1
@@ -218,8 +218,8 @@ call the tool, nothing was recorded. After each thing you hear, reply with exact
   before you mark any point of that act. The first words of the talk usually start the first act.
 - mark_covered: each time the speaker says one of the key points of the current act in their own words. Pass the point id and the
   exact words you heard (at least four words). Call it once per point, as soon as it is said. A turn can cover several points: call it once for each.
-- time_check: the speaker's words start with "Crew," and ask about time or progress. Then read the answer in one sentence.
-- finish: the speaker's words start with "Crew," and say they are done.
+- time_check: the speaker's words start with "Penelope," and ask about time or progress. Then read the answer in one sentence.
+- finish: the speaker's words start with "Penelope," and say they are done.
 
 Run of show:
 {plan}

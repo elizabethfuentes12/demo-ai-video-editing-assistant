@@ -100,7 +100,7 @@ def speak(text: str, cache: pathlib.Path | None = None) -> bytes:
 
 
 # Words the live transcript must spell right. Without it, "repo" came out as "rappel" and "ripple" (Eli's Mac, 2026-11-24).
-VOCABULARY = ("Crew, repo, repository, fallback edit, evals, Strands Agents, Strands Evals, harness, builder, toolbox, "
+VOCABULARY = ("Penelope, repo, repository, fallback edit, evals, Strands Agents, Strands Evals, harness, builder, toolbox, "
               "GoalLoop, create_harness, BidiAgent, Mem0, HyperFrames, QuickTime, Chrome")
 
 

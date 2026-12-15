@@ -1,7 +1,7 @@
 # AGENTS.md (stage-crew)
 
 ## What this is
-Small, separate realtime agents (Strands `BidiAgent`, OpenAI Realtime, spoken answers) for a speaker on stage: `qa_simple` (43 lines, the one to show first) answers questions about this repo, `demo_control` runs one allowlisted demo step when the speaker says "Crew, ...", `qa_assistant` answers audience questions from this repo's READMEs and AGENTS.md files, `rehearsal_coach` tracks acts, key points and time against the run of show. Not committed yet.
+Small, separate realtime agents (Strands `BidiAgent`, OpenAI Realtime, spoken answers) for a speaker on stage: `qa_simple` (43 lines, the one to show first) answers questions about this repo, `demo_control` runs one allowlisted demo step when the speaker says "Penelope, ...", `qa_assistant` answers audience questions from this repo's READMEs and AGENTS.md files, `rehearsal_coach` tracks acts, key points and time against the run of show. Not committed yet.
 
 ## Structure
 ```
@@ -21,7 +21,7 @@ evals/rehearsal_replay_evals.py  layer 3: a 74 s spoken rehearsal with a known a
 ## Commands
 ```sh
 uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r requirements.txt
-.venv/bin/python demo_control.py --say "Crew, open the repo"      # runs it; --live for the microphone
+.venv/bin/python demo_control.py --say "Penelope, open the repo"      # runs it; --live for the microphone
 .venv/bin/python qa_assistant.py --live
 ./run_qa_simple.sh                                    # simplest voice Q&A, spoken answers (OpenAI Realtime, mic + speakers)
 .venv/bin/python rehearsal_coach.py --live            # or --replay file --budget-scale 0.1
@@ -62,6 +62,7 @@ Copied from strands-creator-agent-demo/stage-crew. The qa agents read this repo'
 
 ## History (before this repo, in strands-creator-agent-demo)
 - 2026-11-26: folder renamed stage-copilot -> stage-crew and wake word "Copilot," -> "Crew," (collides with GitHub Copilot).
+- 2026-12-02: wake word "Crew," -> "Penelope," (Eli asked; `WAKE` in demo_control.py, the prompts, VOCABULARY in common.py, evals and READMEs).  The Realtime transcription hint in VOCABULARY now lists "Penelope".
 - 2026-11-24: qa_simple added because the other agents are too complex to show how simple Strands is. Its first version (one lookup tool,
   word overlap) answered "I don't know": the docs are English, Eli asks in Spanish, and common words won. Now the model lists the files
   and reads the right one whole. ROOT needs .resolve(): without it `python qa_simple.py` read the wrong folder. No tracing code (Eli: no

@@ -31,7 +31,7 @@ Needs `OPENAI_API_KEY` (both), `MEM0_API_KEY` (toolbox memory), ffmpeg, Node.js 
 - Never commit media, outputs, notebook outputs, `.agent/` or keys.
 - Diagrams: Mermaid in the READMEs, one per mechanism, rendered and looked at before committing (command in each project's AGENTS.md). Colors: blue = video/model, orange = voice (root), green = code (stage-crew).
 - The root README's numbers come from the projects' READMEs: builder finished video is 400,000 to 730,000 tokens (2026-11-20 and 2026-11-23 runs).
-- Wake word of the stage agents is "Crew," (renamed from "Copilot," to avoid confusion with GitHub Copilot).
+- Wake word of the stage agents is "Penelope," (was "Copilot,", then "Crew,"; renamed 2026-12-02).
 
 ## State (2026-11-29, security and docs review, first push)
 Security scan before publishing (detect-secrets, trivy, semgrep, bandit, shellcheck, pip-audit, npm audit): no secrets, personal data, internal URLs or listeners. Known: npm audit flags `undici` (1 high, 1 moderate) through `hyperframes` 0.8.216 in harness-two-ways/builder; the fix is hyperframes 0.10.4, a breaking change that needs a full builder run to verify, so it is not bumped. Docs reviewed for repetition: the root README no longer repeats the harness cost table.

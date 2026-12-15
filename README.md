@@ -7,7 +7,7 @@ You record a talking-head video, you flub a line, you say "okay, from the top", 
 | Demo | What it does | What you need |
 |---|---|---|
 | [`harness-two-ways/`](harness-two-ways/README.md) | The same Strands harness edits a raw take two ways. The **builder** gets a shell and a skill and writes the editing code itself (clean cut, then a finished video with captions and a hook title). The **toolbox** gets two tools I wrote and only decides what to keep, with `GoalLoop` validation and Mem0 memory. One notebook each | `OPENAI_API_KEY`, ffmpeg, Node.js 22+ for the builder, `MEM0_API_KEY` for the toolbox memory |
-| [`stage-crew/`](stage-crew/README.md) | Voice agents built with the Strands `BidiAgent` on OpenAI `gpt-realtime-2.1`. All of them answer out loud. `qa_simple.py` (43 lines) answers questions about this repository; the stage agents run an allowlisted demo step when you say "Crew, ...", answer audience questions, and coach your rehearsal against the run of show | `OPENAI_API_KEY`, Python 3.12, PortAudio, ffmpeg, a microphone |
+| [`stage-crew/`](stage-crew/README.md) | Voice agents built with the Strands `BidiAgent` on OpenAI `gpt-realtime-2.1`. All of them answer out loud. `qa_simple.py` (43 lines) answers questions about this repository; the stage agents run an allowlisted demo step when you say "Penelope, ...", answer audience questions, and coach your rehearsal against the run of show | `OPENAI_API_KEY`, Python 3.12, PortAudio, ffmpeg, a microphone |
 
 No AWS account needed: both demos run on OpenAI.
 
@@ -34,7 +34,7 @@ flowchart LR
 
     subgraph S["stage-crew/: present it live (voice)"]
         direction TB
-        dc["demo_control<br/>'Crew, play the fallback edit'"]
+        dc["demo_control<br/>'Penelope, play the fallback edit'"]
         qa["qa_simple / qa_assistant<br/>answers from these READMEs"]
         rc["rehearsal_coach<br/>acts, key points, time"]
     end

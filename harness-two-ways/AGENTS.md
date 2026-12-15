@@ -45,6 +45,9 @@ Needs: `OPENAI_API_KEY` (model `openai/gpt-5.6-sol`; harness memory extraction u
 ## Known issue (2026-11-29)
 `npm audit` flags `undici` (1 high, 1 moderate) through `hyperframes` 0.8.216. The fix is hyperframes 0.10.4, a breaking change: bump it only together with a full builder run (pass 2 costs 400,000+ tokens) and update the pins in package.json, the install cell and this file.
 
+## State (2026-12-02: environment block shown)
+Both notebooks have a cell right after the agent is created that prints what the `environment` plugin injects before each message (`strands_harness.plugins.environment._render(agent, {})`, a private function: for showing only, never in the agent code) with an approximate token count. Not run yet: needs the notebook's `.venv` and `OPENAI_API_KEY`. `_render` reads from the kernel's working directory, so it shows the AGENTS.md of that folder (builder/ and toolbox/ have none).
+
 ## State (2026-11-23: evals and observability added)
 Both notebooks run end to end with nbconvert. Toolbox: clean cut 73.7 s, 4 loop cycles (`transcript` 1, `keep` 2); GoalLoop PASS on the first attempt in the last run (2 attempts in the run before: the first Reel kept the slate); Evals `ToolCalled` 2/2, judge e1 1.0 and e2 0.0 (e2 = the GoalLoop request without GoalLoop: 104.9 s, slate and retake left in; the judge's reason names both); the finished-video request: no file. In the run before, the finished-video request DID write `final.mp4` (a vertical draft with no captions) and said so: the model is not deterministic on that cell. Builder: pass 1 79.1 s, 156,131 tokens, 19 loop cycles (shell 11, write 6, read 1, skills 1); `SkillInvoked` 1.0; pass 2 1920x1080 79.1 s, 729,967 tokens (401,058 in the 2026-11-20 run).
 

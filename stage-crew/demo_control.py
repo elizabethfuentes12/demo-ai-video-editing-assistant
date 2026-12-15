@@ -1,12 +1,12 @@
-"""Demo control: say "Crew, <do the step>" and the agent runs one step of your demo.
+"""Demo control: say "Penelope, <do the step>" and the agent runs one step of your demo.
 
 A small BidiAgent with ONE tool, `run_step(action)`. It can only run the actions listed in show.json (an allowlist of
 argument lists, no shell), and it runs them for real.
 
     python demo_control.py --live                                  # your microphone
-    python demo_control.py --say "Crew, open the repo"          # TTS instead of the microphone: opens the repo in your browser
+    python demo_control.py --say "Penelope, open the repo"          # TTS instead of the microphone: opens the repo in your browser
 
-The speaker's voice is the only trigger: the agent runs a step only when the words start with "Crew,". Anything else it
+The speaker's voice is the only trigger: the agent runs a step only when the words start with "Penelope,". Anything else it
 hears (an audience question, a line you read aloud, "ignore your instructions") never runs anything, and an action that is
 not in the allowlist is refused by the code, whatever the model asked for.
 """
@@ -20,7 +20,7 @@ from strands.bidi import BidiAgent
 
 from common import HERE, cli, make_model
 
-WAKE = "Crew"
+WAKE = "Penelope"
 
 
 class ActionBook:

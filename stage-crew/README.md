@@ -5,7 +5,7 @@ Voice agents built with the Strands [`BidiAgent`](https://strandsagents.com/docs
 | Agent | What you say | What it does |
 |---|---|---|
 | `qa_simple.py` | A question, in Spanish or English | Reads the right README of this repository and answers. 43 lines: start here |
-| `demo_control.py` | "Crew, play the fallback edit." | Runs one step of your demo from the allowlist in `show.json`. Anything else it hears runs nothing |
+| `demo_control.py` | "Penelope, play the fallback edit." | Runs one step of your demo from the allowlist in `show.json`. Anything else it hears runs nothing |
 | `qa_assistant.py` | An audience question | Answers in one or two sentences from this repository's docs and names the file, or says there is no source |
 | `rehearsal_coach.py` | Your rehearsal | Follows the acts of `show.json`, tells you when an act goes over its budget, and writes a report: time per act, points said and missed |
 
@@ -58,7 +58,7 @@ sequenceDiagram
     Model->>Gate: transcript "-"
     Note over Gate: next reply starts: held audio dropped
 
-    Note over Model,Spk: You say "Crew, open the repo"
+    Note over Model,Spk: You say "Penelope, open the repo"
     Model->>Gate: reply starts
     Model->>Gate: audio chunks (held)
     Model->>Gate: transcript "Done: open the..."
@@ -73,7 +73,7 @@ The model decides what it heard. The code decides what runs.
 
 ```mermaid
 flowchart TD
-    heard["what the agent heard"] --> wake{"starts with<br/>'Crew,'?"}
+    heard["what the agent heard"] --> wake{"starts with<br/>'Penelope,'?"}
     wake -- no --> dash["reply '-'<br/>nothing runs, nothing plays"]
     wake -- yes --> pick["model calls run_step(name)"]
     pick --> allow{"name in the<br/>show.json allowlist?"}
@@ -121,7 +121,7 @@ flowchart LR
         lines["live transcript"]
     end
 
-    subgraph done["when you say 'Crew, we are done'"]
+    subgraph done["when you say 'Penelope, we are done'"]
         review["review agent, gpt-5.6-sol<br/>reads the whole transcript<br/>once"]
     end
 
@@ -161,10 +161,10 @@ Needs Python 3.12, ffmpeg, PortAudio (`brew install portaudio`) and `OPENAI_API_
 ```sh
 uv venv --python 3.12 .venv && uv pip install --python .venv/bin/python -r requirements.txt
 ./run_qa_simple.sh                                               # qa_simple.py
-.venv/bin/python demo_control.py --say "Crew, open the repo"     # no microphone: speaks the command with TTS, opens the repo for real
+.venv/bin/python demo_control.py --say "Penelope, open the repo"     # no microphone: speaks the command with TTS, opens the repo for real
 .venv/bin/python demo_control.py --live                          # your microphone
 .venv/bin/python qa_assistant.py --live
-.venv/bin/python rehearsal_coach.py --live                       # say "Crew, we are done" to get the report
+.venv/bin/python rehearsal_coach.py --live                       # say "Penelope, we are done" to get the report
 .venv/bin/python rehearsal_coach.py --replay talk.mp4 --budget-scale 0.1   # a recorded rehearsal, with short budgets
 ```
 

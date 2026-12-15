@@ -1,6 +1,6 @@
 ---
 name: talking-head-edit
-description: Use when you edit a raw talking-head take into a finished video: transcribe it, cut the slate, false starts, retakes and pauses, then add punch-ins at the cuts, word-by-word captions, keyword chips and a hook title with HyperFrames.
+description: "Use when you edit a raw talking-head take into a finished video: transcribe it, cut the slate, false starts, retakes and pauses, then add punch-ins at the cuts, word-by-word captions, keyword chips and a hook title with HyperFrames."
 ---
 
 # Talking-head edit
