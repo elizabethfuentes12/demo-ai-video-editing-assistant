@@ -1,0 +1,87 @@
+[
+ {
+  "task": "h1",
+  "pass": true,
+  "why": "1080x1920 28.2 s",
+  "s": 226.0,
+  "usage": {
+   "inputTokens": 553842,
+   "outputTokens": 16002,
+   "totalTokens": 569844,
+   "cacheReadInputTokens": 518916,
+   "cacheWriteInputTokens": 34845
+  },
+  "cycles": 27,
+  "tools": {
+   "skills": 1,
+   "retrieve_context": 2,
+   "shell": 27,
+   "read": 11,
+   "write": 3
+  }
+ },
+ {
+  "task": "h2",
+  "pass": true,
+  "why": "1920x1080 51.6 s",
+  "s": 203.4,
+  "usage": {
+   "inputTokens": 512502,
+   "outputTokens": 12799,
+   "totalTokens": 525301,
+   "cacheReadInputTokens": 475865,
+   "cacheWriteInputTokens": 36562
+  },
+  "cycles": 25,
+  "tools": {
+   "skills": 1,
+   "retrieve_context": 3,
+   "shell": 15,
+   "read": 9,
+   "write": 2
+  }
+ },
+ {
+  "task": "h3",
+  "pass": true,
+  "why": "full 82.5 s, reel 55.8 s",
+  "s": 250.0,
+  "usage": {
+   "inputTokens": 442220,
+   "outputTokens": 13418,
+   "totalTokens": 455638,
+   "cacheReadInputTokens": 412310,
+   "cacheWriteInputTokens": 29838
+  },
+  "cycles": 24,
+  "tools": {
+   "skills": 1,
+   "read": 10,
+   "shell": 16,
+   "write": 2,
+   "edit": 1
+  }
+ },
+ {
+  "task": "h4",
+  "pass": false,
+  "why": "other content missing",
+  "s": 556.4,
+  "usage": {
+   "inputTokens": 1045459,
+   "outputTokens": 17949,
+   "totalTokens": 1063408,
+   "cacheReadInputTokens": 1008693,
+   "cacheWriteInputTokens": 36622
+  },
+  "cycles": 48,
+  "tools": {
+   "skills": 1,
+   "read": 4,
+   "shell": 28,
+   "write": 10,
+   "retrieve_context": 2,
+   "edit": 5
+  }
+ }
+]

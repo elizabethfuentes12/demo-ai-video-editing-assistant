@@ -2,18 +2,49 @@
 
 A demo for creators. Two folders, one notebook each, on the same raw take (142 s, with a slate, a failed take, a retake and pauses).
 
+![The raw take: slate, the problem, a failed take, restart chatter, the retake](../docs/images/raw-take.png)
+
 | | `builder/` | `toolbox/` |
 |---|---|---|
 | What the harness gets | shell, file tools and one Agent Skill (`skills/talking-head-edit`) | two `@tool` functions you wrote (`transcript`, `keep`), nothing else |
 | Who writes the code | the agent, on every run | you, once |
-| Clean cut: drop the slate, the failed take, the retake and the pauses | 82.5 s, about 156,000 tokens | 73.5 s, about 8,000 tokens |
-| Finished video with HyperFrames: punch-ins at the cuts, word-by-word captions, keyword chips, a hook title | delivered, 1920x1080, 400,000 to 730,000 tokens (two runs) | not possible: no tool for it |
-| Validation (`GoalLoop`): transcribes the result, fails on a slate or a repeated line, checks the Reel spec | | passed |
-| Memory (Mem0) | | "I publish vertical" carried to a new agent |
-| What it did (`result.metrics`, built in) | 19 loop cycles, 11 shell calls, 6 writes, 1 skill load | 4 loop cycles: 1 `transcript`, 2 `keep` |
-| Strands Evals | `SkillInvoked`: it loaded `talking-head-edit` (1.0) | `ToolCalled("keep")` 2/2; model judge 1 of 2 (the "pauses removed" request left the slate in) |
+| Clean cut (gpt-5.6-sol, median of 3 runs) | 130,000 tokens, $0.32, 97 s; kept all the content in 2 of 3 runs (once it also cut the problem intro) | 9,700 tokens, $0.06, 43 s; clean and complete in 3 of 3 |
+| Finished video with HyperFrames: punch-ins, word-by-word captions, keyword chips, a hook title | 1920x1080 in 3 of 3, 580,000 tokens, $0.65 | no tool for it (asked anyway, it wrote a plain cut named `final.mp4` in 6 of 6 runs) |
+| Validation (`GoalLoop`): transcribes the result, fails on a slate or a repeated line, checks the Reel spec | | passed 3 of 3, after a second attempt in 3 of 3 (sol) |
+| Memory (Mem0): "I publish vertical" | | stored and sent to the model every time; **used** in 4 of 7 runs (sol), 0 of 7 (luna) |
+| Strands Evals | `SkillInvoked`: it loaded `talking-head-edit` | `ToolCalled("keep")`; a model judge catches the run that left the retake in |
 
-Both are one `create_harness(...)` call with OpenAI `gpt-5.6-sol`. Numbers are one run each on 2026-11-20 (the finished video also on 2026-11-23): an order of magnitude, not a benchmark. Each result is checked with ffmpeg (size, duration, audio, pauses left), not taken from the agent's word.
+Both are one `create_harness(...)` call. Every result is checked with ffmpeg and a transcript, not taken from the agent's
+word. The numbers are from 3 runs per notebook and model on 14-Dec-2026 ([bench](bench/RESULTS.md)): what repeats on
+this take, not a benchmark.
+
+<p align="center"><img src="../docs/images/finished-video-hook.gif" width="62%" alt="Builder: the finished video, hook title and captions"> <img src="../docs/images/toolbox-reel.gif" width="22%" alt="Toolbox: the Reel after GoalLoop"></p>
+<p align="center"><em>Left: the builder's finished video (hook title, word-by-word captions). Right: the toolbox's Reel after <code>GoalLoop</code>.</em></p>
+
+## Does the small model change the answer?
+
+Yes. The bench ran both notebooks with `gpt-5.6-sol` and `gpt-5.6-luna`, plus four harder requests on the same take.
+
+![Tokens and dollars per clean cut, both harnesses and both models](../docs/images/clean-cut-cost.png)
+
+- The builder uses about **13x the tokens** of the toolbox but costs about **5x the dollars**: most of its tokens are
+  cached reads, billed at a tenth of the price.
+- With narrow tools, the model's judgement is all that is left: the toolbox with `luna` left the retake in (clean cut 1 of 3).
+
+![Harder tasks: passes out of 3 runs and median cost per task](../docs/images/harder-tasks.png)
+
+- **Toolbox + large model** passed every harder task, at 7,000 to 14,000 tokens and 4 to 9 cents.
+- **Builder** passed with either model, at 40 to 120x the tokens and minutes instead of seconds. With `luna` it cost 3 to
+  5 cents a task, less than the toolbox with `sol`, and passed 12 of 12.
+- "Done" is not done: the builder over-cut a video and said it was finished. Check the result in code.
+
+## Does the memory work?
+
+![Memory: stored, sent, used](../docs/images/memory.png)
+
+The preference is stored and the harness puts it in front of the model on the next request every time. Whether the
+model **uses** it is the model's call: `sol` passed `vertical=True` in 4 of 7 runs, `luna` in 0 of 7. A preference
+that must always hold goes in code: read it and pass it to the tool, or check 1080x1920 with `GoalLoop` like the Reel.
 
 ## How does each notebook work?
 
@@ -82,7 +113,7 @@ sequenceDiagram
     Agent-->>You: out/reel.mp4, a clean 1080x1920 Reel
 ```
 
-In the last run the Reel passed on the first attempt. In the run before, the first Reel kept the slate, the check sent that reason back, and the second attempt passed.
+In the bench, the first Reel failed the check in 3 of 3 runs with `gpt-5.6-sol` (the slate or the retake left in), the check sent the reason back, and the second attempt passed.
 
 ## How does Strands Evals score the runs?
 
@@ -99,7 +130,7 @@ flowchart LR
     judge --> report
 ```
 
-`GoalLoop` and Strands Evals answer different questions. `GoalLoop` runs inside one request and sends the agent back until the edit passes. Strands Evals runs many requests and tells you how often the agent gets it right. In the toolbox run above, the check in code passed both cases, and the judge caught the one that kept the slate.
+`GoalLoop` and Strands Evals answer different questions. `GoalLoop` runs inside one request and sends the agent back until the edit passes. Strands Evals runs many requests and tells you how often the agent gets it right. In the bench, `ToolCalled` passed every case and the judge caught the cases that left the retake in.
 
 ## How do I run it?
 

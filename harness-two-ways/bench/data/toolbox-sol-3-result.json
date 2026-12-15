@@ -1,0 +1,55 @@
+{
+ "files": {
+  "clean.mp4": {
+   "width": 1280,
+   "height": 720,
+   "seconds": 73.8,
+   "audio": true
+  },
+  "final.mp4": {
+   "width": 1080,
+   "height": 1920,
+   "seconds": 72.8,
+   "audio": true
+  },
+  "reel.mp4": {
+   "width": 1080,
+   "height": 1920,
+   "seconds": 72.8,
+   "audio": true
+  },
+  "m1.mp4": {
+   "width": 1080,
+   "height": 1920,
+   "seconds": 73.2,
+   "audio": true
+  },
+  "m2.mp4": {
+   "width": 1280,
+   "height": 720,
+   "seconds": 75.7,
+   "audio": true
+  },
+  "e1.mp4": {
+   "width": 1080,
+   "height": 1920,
+   "seconds": 73.6,
+   "audio": true
+  },
+  "e2.mp4": {
+   "width": 1080,
+   "height": 1920,
+   "seconds": 107.3,
+   "audio": true
+  }
+ },
+ "goal": {
+  "stop": "satisfied",
+  "attempts": 2
+ },
+ "memories": [
+  "Assistant created a clean vertical cut named m1 from $DEMO_REPO/harness-two-ways/media/talk.mp4, saved as out/m1.mp4.",
+  "User publishes all videos in vertical format going forward."
+ ],
+ "evals": "[\"tool 'keep' was called\", \"tool 'keep' was called\", 'The transcript contains no slate or crew talk, no apology or restart, and no repeated sentence.', \"The transcript includes slate/crew talk ('we are rolling,' 'in three,' 'three, two'), an apology and restart ('I'm sorry,' 'Starting from...'), and repeats the 'In this video...' sentence.\"]"
+}

@@ -1,0 +1,2 @@
+{"label": "c12", "s": 110.4, "usage": {"inputTokens": 189558, "outputTokens": 6607, "totalTokens": 196165, "cacheReadInputTokens": 166536, "cacheWriteInputTokens": 22974}, "cycles": 16, "tools": {"skills": 1, "retrieve_context": 1, "shell": 10, "write": 2, "read": 10}}
+{"label": "c19", "s": 158.1, "usage": {"inputTokens": 690538, "outputTokens": 9345, "totalTokens": 699883, "cacheReadInputTokens": 640032, "cacheWriteInputTokens": 50452}, "cycles": 34, "tools": {"skills": 1, "retrieve_context": 2, "shell": 24, "write": 3, "read": 26, "edit": 2}}

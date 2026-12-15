@@ -1,7 +1,7 @@
 # Demo script for creators
 
 To explain the repo live, part by part. Each part has: what to say (simple), what to show and how long it takes.
-Numbers come from the READMEs (one run each: an order of magnitude, not a benchmark).
+Numbers come from the READMEs: medians of 3 runs with `gpt-5.6-sol` (`harness-two-ways/bench/RESULTS.md`, 14-Dec-2026).
 
 Total time: about 12.5 min (the run of show in `stage-crew/show.json` adds up to 735 s).
 
@@ -39,11 +39,11 @@ In this short demo I am going to show you part of the work I have been doing to 
 
 **Show** (`harness-two-ways/builder/builder.ipynb`):
 1. The `talking-head-edit` skill (a text file, not code).
-2. The clean video: 82.5 s.
+2. The clean video, about 80 s.
 3. The final video: punch-ins at the cuts, word-by-word captions, a hook title, 1920x1080.
 
 **Say:**
-"The upside: it can do things I did not program, like the final video. The cost: the clean cut used about 156,000 tokens and the final video between 400,000 and 730,000, because it writes new code every time."
+"The upside: it can do things I did not program, like the final video. The cost: the clean cut used about 130,000 tokens, 32 cents, and the final video about 580,000 tokens, 65 cents, because it writes new code every time."
 
 ---
 
@@ -54,7 +54,7 @@ In this short demo I am going to show you part of the work I have been doing to 
 
 **Show** (`harness-two-ways/toolbox/toolbox.ipynb`):
 1. The two `@tool` functions: a Python function and its docstring are enough.
-2. The clean cut: 73.5 s with about 8,000 tokens.
+2. The clean cut: about 75 s with about 9,700 tokens, 6 cents.
 3. `GoalLoop`: a check written in code runs after each answer. If the edit leaves the slate in or repeats a line, the agent gets the reason back and tries again (up to three times).
 4. Memory: "I publish vertical" is remembered by a new agent.
 
@@ -66,7 +66,7 @@ In this short demo I am going to show you part of the work I have been doing to 
 | | Builder | Toolbox |
 |---|---|---|
 | Who writes the code | the agent, every time | you, once |
-| Clean cut | ~156,000 tokens | ~8,000 tokens |
+| Clean cut | ~130,000 tokens, $0.32 | ~9,700 tokens, $0.06 |
 | Final video with captions | yes | no |
 
 ---
@@ -77,7 +77,7 @@ In this short demo I am going to show you part of the work I have been doing to 
 "I do not take the agent's word when it says 'done'. I check size, duration, audio and leftover pauses with ffmpeg. And I use three layers:"
 - **Built-in metrics:** `result.metrics` gives loop cycles, tokens and calls per tool, with no setup. Builder: 19 cycles and 11 shell calls. Toolbox: 4 cycles.
 - **OpenTelemetry traces (optional):** every model call and tool call is a span. Send them to Jaeger, Langfuse or X-Ray with `StrandsTelemetry().setup_otlp_exporter()`. They are not turned on in this demo.
-- **Strands Evals:** scores many runs. On the toolbox, the code check passed both cases and the model judge caught one that kept the slate (1 of 2).
+- **Strands Evals:** scores many runs. On the toolbox, the code check passes every case and the model judge catches the runs that left the retake in.
 
 **Show:** the "What did it do?" cell and the evals report.
 
@@ -112,13 +112,13 @@ Each question comes with a hint based on the repo. The trends are the ones creat
 
 ## App 1. harness-two-ways (editing the video)
 
-1. **Cost per video.** The builder used ~156,000 tokens for the clean cut and the toolbox ~8,000. If you publish every day, when is it worth paying for flexibility and when for predictability?
-   *Hint:* about 20 times more tokens for the same result; the builder only pays off when you need something you do not have as a tool.
+1. **Cost per video.** The builder used ~130,000 tokens for the clean cut and the toolbox ~9,700. If you publish every day, when is it worth paying for flexibility and when for predictability?
+   *Hint:* about 13 times more tokens but only 5 times more dollars (caching); the builder only pays off when you need something you do not have as a tool.
 
 2. **Skill versus tool.** A skill is a recipe in text and a tool is your code. Which editing decisions would you leave in a skill and which in a function?
    *Hint:* a skill loads only when needed (progressive disclosure); a tool is deterministic.
 
-3. **Trusting "done".** The agent said it finished, but the judge found the slate still in 1 of 2 cases. How does your publishing flow change if you assume the agent is sometimes wrong?
+3. **Trusting "done".** The agent said it finished, but the checks found the retake still in, or the intro cut too. How does your publishing flow change if you assume the agent is sometimes wrong?
    *Hint:* `GoalLoop` validates inside one request; Evals measures how often it gets it right across many.
 
 4. **GoalLoop versus Evals.** Both "check", but they answer different questions. Which would you use in daily production and which before changing the model or the prompt?

@@ -1,0 +1,55 @@
+{
+ "files": {
+  "clean.mp4": {
+   "width": 1280,
+   "height": 720,
+   "seconds": 74.9,
+   "audio": true
+  },
+  "final.mp4": {
+   "width": 1280,
+   "height": 720,
+   "seconds": 73.1,
+   "audio": true
+  },
+  "reel.mp4": {
+   "width": 1080,
+   "height": 1920,
+   "seconds": 80.7,
+   "audio": true
+  },
+  "m1.mp4": {
+   "width": 1080,
+   "height": 1920,
+   "seconds": 75.6,
+   "audio": true
+  },
+  "m2.mp4": {
+   "width": 1280,
+   "height": 720,
+   "seconds": 88.2,
+   "audio": true
+  },
+  "e1.mp4": {
+   "width": 1280,
+   "height": 720,
+   "seconds": 62.7,
+   "audio": true
+  },
+  "e2.mp4": {
+   "width": 1080,
+   "height": 1920,
+   "seconds": 76.1,
+   "audio": true
+  }
+ },
+ "goal": {
+  "stop": "satisfied",
+  "attempts": 1
+ },
+ "memories": [
+  "A clean vertical cut of the user's talk.mp4 video was created as m1.mp4; it is 75.6 seconds long with pauses removed.",
+  "User publishes all their videos in vertical format."
+ ],
+ "evals": "[\"tool 'keep' was called\", \"tool 'keep' was called\", 'The transcript contains slate/crew talk: \u201cwe are rolling\u201d and \u201cin three, two.\u201d', 'The transcript contains no slate or crew talk, no apology or restart, and no sentence is repeated.']"
+}

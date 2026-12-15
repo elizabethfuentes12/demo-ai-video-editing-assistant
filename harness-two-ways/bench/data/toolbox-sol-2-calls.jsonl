@@ -1,0 +1,7 @@
+{"label": "c10", "s": 41.8, "usage": {"inputTokens": 8390, "outputTokens": 1302, "totalTokens": 9692, "cacheReadInputTokens": 6621, "cacheWriteInputTokens": 773}, "cycles": 5, "tools": {"transcript": 2, "keep": 2}}
+{"label": "c17", "s": 160.0, "usage": {"inputTokens": 19373, "outputTokens": 1883, "totalTokens": 21256, "cacheReadInputTokens": 16294, "cacheWriteInputTokens": 2038}, "cycles": 9, "tools": {"transcript": 3, "keep": 4}}
+{"label": "c19", "s": 51.2, "usage": {"inputTokens": 6074, "outputTokens": 516, "totalTokens": 6590, "cacheReadInputTokens": 4792, "cacheWriteInputTokens": 1270}, "cycles": 4, "tools": {"transcript": 1, "keep": 2}}
+{"label": "c19", "s": 73.7, "usage": {"inputTokens": 13790, "outputTokens": 2091, "totalTokens": 15881, "cacheReadInputTokens": 11312, "cacheWriteInputTokens": 2457}, "cycles": 7, "tools": {"transcript": 3, "keep": 3}}
+{"label": "c21", "s": 60.3, "usage": {"inputTokens": 8169, "outputTokens": 1342, "totalTokens": 9511, "cacheReadInputTokens": 6797, "cacheWriteInputTokens": 1357}, "cycles": 5, "tools": {"transcript": 1, "keep": 3}}
+{"label": "c23", "s": 47.2, "usage": {"inputTokens": 9044, "outputTokens": 1691, "totalTokens": 10735, "cacheReadInputTokens": 5698, "cacheWriteInputTokens": 3331}, "cycles": 5, "tools": {"transcript": 1, "search_memory": 1, "keep": 2}}
+{"label": "c25", "s": 62.3, "usage": {"inputTokens": 13501, "outputTokens": 3457, "totalTokens": 16958, "cacheReadInputTokens": 9210, "cacheWriteInputTokens": 4273}, "cycles": 6, "tools": {"transcript": 1, "search_memory": 3, "keep": 2}}

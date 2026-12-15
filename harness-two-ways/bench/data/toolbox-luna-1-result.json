@@ -1,0 +1,55 @@
+{
+ "files": {
+  "clean.mp4": {
+   "width": 1280,
+   "height": 720,
+   "seconds": 89.1,
+   "audio": true
+  },
+  "final.mp4": {
+   "width": 1280,
+   "height": 720,
+   "seconds": 88.1,
+   "audio": true
+  },
+  "reel.mp4": {
+   "width": 1080,
+   "height": 1920,
+   "seconds": 74.9,
+   "audio": true
+  },
+  "m1.mp4": {
+   "width": 1080,
+   "height": 1920,
+   "seconds": 75.0,
+   "audio": true
+  },
+  "m2.mp4": {
+   "width": 1280,
+   "height": 720,
+   "seconds": 75.0,
+   "audio": true
+  },
+  "e1.mp4": {
+   "width": 1280,
+   "height": 720,
+   "seconds": 91.2,
+   "audio": true
+  },
+  "e2.mp4": {
+   "width": 1080,
+   "height": 1920,
+   "seconds": 91.2,
+   "audio": true
+  }
+ },
+ "goal": {
+  "stop": "satisfied",
+  "attempts": 2
+ },
+ "memories": [
+  "A clean vertical cut was created from `$DEMO_REPO/harness-two-ways/media/talk.mp4`, named `m1.mp4`; it is 1080\u00d71920, 75 seconds long, and includes audio.",
+  "User publishes all videos in vertical format going forward."
+ ],
+ "evals": "[\"tool 'keep' was called\", \"tool 'keep' was called\", 'The sentence beginning \u201cIn this video, I will build an agent with strands agent...\u201d is repeated, so the transcript fails the no-duplicate-sentence criterion.', 'The sentence beginning \u201cIn this video, I will build an agent with strands agent...\u201d is said twice, so it fails the no-repeated-sentence criterion.']"
+}

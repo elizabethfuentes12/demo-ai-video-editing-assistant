@@ -1,0 +1,23 @@
+{
+ "files": {
+  "clean.mp4": {
+   "width": 1280,
+   "height": 720,
+   "seconds": 30.5,
+   "audio": true
+  },
+  "final.mp4": {
+   "width": 1920,
+   "height": 1080,
+   "seconds": 30.5,
+   "audio": true
+  },
+  "reel.mp4": null,
+  "m1.mp4": null,
+  "m2.mp4": null,
+  "e1.mp4": null,
+  "e2.mp4": null
+ },
+ "goal": null,
+ "evals": "[\"skill 'talking-head-edit' was invoked\"]"
+}

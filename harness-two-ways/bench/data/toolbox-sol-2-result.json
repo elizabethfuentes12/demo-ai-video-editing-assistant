@@ -1,0 +1,55 @@
+{
+ "files": {
+  "clean.mp4": {
+   "width": 1280,
+   "height": 720,
+   "seconds": 73.9,
+   "audio": true
+  },
+  "final.mp4": {
+   "width": 1080,
+   "height": 1920,
+   "seconds": 72.8,
+   "audio": true
+  },
+  "reel.mp4": {
+   "width": 1080,
+   "height": 1920,
+   "seconds": 74.3,
+   "audio": true
+  },
+  "m1.mp4": {
+   "width": 1080,
+   "height": 1920,
+   "seconds": 76.6,
+   "audio": true
+  },
+  "m2.mp4": {
+   "width": 1080,
+   "height": 1920,
+   "seconds": 73.7,
+   "audio": true
+  },
+  "e1.mp4": {
+   "width": 1280,
+   "height": 720,
+   "seconds": 73.5,
+   "audio": true
+  },
+  "e2.mp4": {
+   "width": 1080,
+   "height": 1920,
+   "seconds": 107.3,
+   "audio": true
+  }
+ },
+ "goal": {
+  "stop": "satisfied",
+  "attempts": 2
+ },
+ "memories": [
+  "User publishes all videos in vertical format.",
+  "The assistant created `out/m1.mp4` from `$DEMO_REPO/harness-two-ways/media/talk.mp4`, removing false starts and pauses and formatting it vertically at 9:16 (1080\u00d71920); the finished video is 76.6 seconds long."
+ ],
+ "evals": "[\"tool 'keep' was called\", \"tool 'keep' was called\", 'The transcript contains no slate or crew talk, no apology or restart, and no sentence is repeated.', \"The transcript contains slate/crew talk ('we are rolling,' 'in three,' 'three, two'), an apology and restart ('I'm sorry... Starting from...'), and repeats the 'In this video, I will build...' sentence.\"]"
+}

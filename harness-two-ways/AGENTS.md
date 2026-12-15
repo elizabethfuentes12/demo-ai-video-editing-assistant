@@ -11,6 +11,7 @@ builder/package.json                  pins hyperframes 0.8.216 and gsap 3.14.2 (
 builder/requirements.txt              strands-harness, strands-agents[openai], strands-agents-evals
 toolbox/toolbox.ipynb                 toolbox agent: @tool transcript + keep (+ plain render); GoalLoop clean_reel; Mem0; the finished-video limit; cloud note
 toolbox/requirements.txt              the same + mem0-strands
+bench/                                3-run bench: scripts, data, RESULTS.md, charts.py
 media/talk.mp4                        the raw take (git-ignored; README has the ffmpeg command that makes it)
 ```
 No .py modules: all code lives in the notebook cells, edit the .ipynb directly. Each notebook writes `out/` and `.agent/` in its own folder (git-ignored).
@@ -41,6 +42,9 @@ Needs: `OPENAI_API_KEY` (model `openai/gpt-5.6-sol`; harness memory extraction u
 - Committed notebooks have no outputs. To test a notebook end to end without writing outputs into it: `cd toolbox && env -u PYTHONPATH ../.venv/bin/jupyter-nbconvert --to notebook --execute toolbox.ipynb --output /tmp/toolbox-run.ipynb --ExecutePreprocessor.kernel_name=harness-two-ways --ExecutePreprocessor.timeout=1800` (needs `nbconvert` in the venv; `env -u PYTHONPATH` keeps the pyenv site-packages out of the kernel). It resets that folder's `out/`.
 - Observability cells (both, after the first run): `result.metrics` (`cycle_count`, `tool_metrics[name].call_count`), plus a text pointer to OpenTelemetry (`StrandsTelemetry().setup_otlp_exporter()`). No exporter is configured in the notebooks.
 - Evals cells: in a notebook use `await Experiment(...).run_evaluations_async(task)`; `run_evaluations()` calls `asyncio.run` and fails inside Jupyter's loop. A task returns `{"output": ..., "trajectory": ...}`. Builder: `SkillInvoked(skill_name="talking-head-edit")` on `builder.messages` (the harness loads skills with the `skills` tool, which the extractor recognizes). Toolbox: `ToolCalled(tool_name="keep")` with the trajectory `list(result.metrics.tool_metrics)`, and `OutputEvaluator` with `OpenAIResponsesModel(model_id="gpt-5.6-sol")`: with `OpenAIModel` (chat completions) the call fails ("Function tools with reasoning_effort are not supported") and strands-evals reports it as score 0 with "Evaluator error" in the reason, so the cell prints `report.reasons`.
+
+## State (2026-12-14: bench, small vs large model)
+`bench/` re-runs copies of both notebooks (models swapped, a probe that logs usage per agent call) 3 times with `gpt-5.6-sol` and `gpt-5.6-luna`, plus four harder tasks (`hard.py`) and a memory diagnostic (`memory_check.py`, intercepts what the model receives: memory is injected ephemerally, not in `agent.messages`). Results and how to reproduce: `bench/RESULTS.md`. The README tables use these medians.
 
 ## Known issue (2026-11-29)
 `npm audit` flags `undici` (1 high, 1 moderate) through `hyperframes` 0.8.216. The fix is hyperframes 0.10.4, a breaking change: bump it only together with a full builder run (pass 2 costs 400,000+ tokens) and update the pins in package.json, the install cell and this file.

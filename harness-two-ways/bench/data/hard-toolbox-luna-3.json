@@ -1,0 +1,74 @@
+[
+ {
+  "task": "h1",
+  "pass": true,
+  "why": "1080x1920 22.8 s",
+  "s": 33.9,
+  "usage": {
+   "inputTokens": 6092,
+   "outputTokens": 819,
+   "totalTokens": 6911,
+   "cacheReadInputTokens": 3281,
+   "cacheWriteInputTokens": 1801
+  },
+  "cycles": 4,
+  "tools": {
+   "transcript": 1,
+   "keep": 2
+  }
+ },
+ {
+  "task": "h2",
+  "pass": true,
+  "why": "1280x720 44.8 s",
+  "s": 30.7,
+  "usage": {
+   "inputTokens": 6238,
+   "outputTokens": 1046,
+   "totalTokens": 7284,
+   "cacheReadInputTokens": 3303,
+   "cacheWriteInputTokens": 2923
+  },
+  "cycles": 4,
+  "tools": {
+   "transcript": 1,
+   "keep": 2
+  }
+ },
+ {
+  "task": "h3",
+  "pass": false,
+  "why": "full dirty",
+  "s": 127.1,
+  "usage": {
+   "inputTokens": 13741,
+   "outputTokens": 6661,
+   "totalTokens": 20402,
+   "cacheReadInputTokens": 10011,
+   "cacheWriteInputTokens": 3709
+  },
+  "cycles": 7,
+  "tools": {
+   "transcript": 1,
+   "keep": 8
+  }
+ },
+ {
+  "task": "h4",
+  "pass": true,
+  "why": "1280x720 59.7 s",
+  "s": 31.1,
+  "usage": {
+   "inputTokens": 6366,
+   "outputTokens": 692,
+   "totalTokens": 7058,
+   "cacheReadInputTokens": 3313,
+   "cacheWriteInputTokens": 3041
+  },
+  "cycles": 4,
+  "tools": {
+   "transcript": 1,
+   "keep": 2
+  }
+ }
+]

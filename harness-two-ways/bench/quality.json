@@ -1,0 +1,121 @@
+{
+ "$BENCH/runs/builder-luna-1/builder/out/clean.mp4": {
+  "clean": true,
+  "kept": "3/6",
+  "missing": [
+   "same model",
+   "70 times",
+   "another chat model"
+  ]
+ },
+ "$BENCH/runs/builder-luna-1/builder/out/final.mp4": {
+  "clean": true,
+  "kept": "3/6",
+  "missing": [
+   "same model",
+   "70 times",
+   "another chat model"
+  ]
+ },
+ "$BENCH/runs/builder-luna-2/builder/out/clean.mp4": {
+  "clean": true,
+  "kept": "3/6",
+  "missing": [
+   "same model",
+   "70 times",
+   "another chat model"
+  ]
+ },
+ "$BENCH/runs/builder-luna-2/builder/out/final.mp4": {
+  "clean": true,
+  "kept": "3/6",
+  "missing": [
+   "same model",
+   "70 times",
+   "another chat model"
+  ]
+ },
+ "$BENCH/runs/builder-luna-3/builder/out/clean.mp4": {
+  "clean": true,
+  "kept": "6/6",
+  "missing": []
+ },
+ "$BENCH/runs/builder-luna-3/builder/out/final.mp4": {
+  "clean": true,
+  "kept": "6/6",
+  "missing": []
+ },
+ "$BENCH/runs/builder-sol-1/builder/out/clean.mp4": {
+  "clean": true,
+  "kept": "6/6",
+  "missing": []
+ },
+ "$BENCH/runs/builder-sol-1/builder/out/final.mp4": {
+  "clean": true,
+  "kept": "6/6",
+  "missing": []
+ },
+ "$BENCH/runs/builder-sol-2/builder/out/clean.mp4": {
+  "clean": true,
+  "kept": "3/6",
+  "missing": [
+   "same model",
+   "70 times",
+   "another chat model"
+  ]
+ },
+ "$BENCH/runs/builder-sol-2/builder/out/final.mp4": {
+  "clean": true,
+  "kept": "3/6",
+  "missing": [
+   "same model",
+   "70 times",
+   "another chat model"
+  ]
+ },
+ "$BENCH/runs/builder-sol-3/builder/out/clean.mp4": {
+  "clean": true,
+  "kept": "6/6",
+  "missing": []
+ },
+ "$BENCH/runs/builder-sol-3/builder/out/final.mp4": {
+  "clean": true,
+  "kept": "6/6",
+  "missing": []
+ },
+ "$BENCH/runs/toolbox-luna-1/toolbox/out/clean.mp4": {
+  "clean": false,
+  "kept": "5/6",
+  "missing": [
+   "strands agents"
+  ]
+ },
+ "$BENCH/runs/toolbox-luna-2/toolbox/out/clean.mp4": {
+  "clean": true,
+  "kept": "6/6",
+  "missing": []
+ },
+ "$BENCH/runs/toolbox-luna-3/toolbox/out/clean.mp4": {
+  "clean": false,
+  "kept": "4/6",
+  "missing": [
+   "strands agents",
+   "strands decider"
+  ]
+ },
+ "$BENCH/runs/toolbox-sol-1/toolbox/out/clean.mp4": {
+  "clean": true,
+  "kept": "6/6",
+  "missing": []
+ },
+ "$BENCH/runs/toolbox-sol-2/toolbox/out/clean.mp4": {
+  "clean": true,
+  "kept": "6/6",
+  "missing": []
+ },
+ "$BENCH/runs/toolbox-sol-3/toolbox/out/clean.mp4": {
+  "clean": true,
+  "kept": "6/6",
+  "missing": []
+ }
+}
