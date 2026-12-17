@@ -140,6 +140,7 @@ flowchart LR
    ffmpeg -i <camera-file>.mov -map 0:v:0 -map 0:a:0 -vf "scale=1280:720,fps=30" -c:v libx264 -preset veryfast -crf 26 -pix_fmt yuv420p -c:a aac -b:a 128k -ac 2 media/talk.mp4
    ```
 3. Open `builder/builder.ipynb` or `toolbox/toolbox.ipynb` with any Python 3.10+ kernel and run the cells in order. The first one installs that folder's `requirements.txt` into the kernel you picked.
+   The builder runs the commands the agent writes on your computer, with your environment variables (`OPENAI_API_KEY`, `MEM0_API_KEY`). Run it in a throwaway folder or user account, and keep other secrets out of the shell.
 
 To reuse the harness for another job, edit `MODEL`, `VIDEO`, `VOCABULARY` (names the transcript must spell right) and `INSTRUCTIONS` in the config cell. The helpers cell deletes what an earlier run made (`out/` and `.agent/` in that folder).
 

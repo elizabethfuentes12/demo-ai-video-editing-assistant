@@ -1,7 +1,7 @@
 # AGENTS.md (stage-crew)
 
 ## What this is
-Small, separate realtime agents (Strands `BidiAgent`, OpenAI Realtime, spoken answers) for a speaker on stage: `qa_simple` (43 lines, the one to show first) answers questions about this repo, `demo_control` runs one allowlisted demo step when the speaker says "Penelope, ...", `qa_assistant` answers audience questions from this repo's READMEs and AGENTS.md files, `rehearsal_coach` tracks acts, key points and time against the run of show. Not committed yet.
+Small, separate realtime agents (Strands `BidiAgent`, OpenAI Realtime, spoken answers) for a speaker on stage: `qa_simple` (43 lines, the one to show first) answers questions about this repo, `demo_control` runs one allowlisted demo step when the speaker says "Penelope, ...", `qa_assistant` answers audience questions from this repo's READMEs and AGENTS.md files, `rehearsal_coach` tracks acts, key points and time against the run of show.
 
 ## Structure
 ```
