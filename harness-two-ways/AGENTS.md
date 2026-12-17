@@ -46,8 +46,8 @@ Needs: `OPENAI_API_KEY` (model `openai/gpt-5.6-sol`; harness memory extraction u
 ## State (2026-12-14: bench, small vs large model)
 `bench/` re-runs copies of both notebooks (models swapped, a probe that logs usage per agent call) 3 times with `gpt-5.6-sol` and `gpt-5.6-luna`, plus four harder tasks (`hard.py`) and a memory diagnostic (`memory_check.py`, intercepts what the model receives: memory is injected ephemerally, not in `agent.messages`). Results and how to reproduce: `bench/RESULTS.md`. The README tables use these medians.
 
-## Known issue (2026-11-29)
-`npm audit` flags `undici` (1 high, 1 moderate) through `hyperframes` 0.8.216. The fix is hyperframes 0.10.4, a breaking change: bump it only together with a full builder run (pass 2 costs 400,000+ tokens) and update the pins in package.json, the install cell and this file.
+## Dependency note (2026-12-17)
+`builder/package.json` overrides `undici` to 7.30.5, which clears the `npm audit` high and moderate advisories that `hyperframes` 0.8.216 pulled in at 7.25.0. HyperFrames stays at 0.8.216: 0.10.x is breaking, so bump it only together with a full builder run (pass 2 costs 400,000+ tokens) and update the pins in package.json, the install cell and this file.
 
 ## State (2026-12-02: environment block shown)
 Both notebooks have a cell right after the agent is created that prints what the `environment` plugin injects before each message (`strands_harness.plugins.environment._render(agent, {})`, a private function: for showing only, never in the agent code) with an approximate token count. Not run yet: needs the notebook's `.venv` and `OPENAI_API_KEY`. `_render` reads from the kernel's working directory, so it shows the AGENTS.md of that folder (builder/ and toolbox/ have none).
