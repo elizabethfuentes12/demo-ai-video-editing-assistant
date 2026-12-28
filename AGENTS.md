@@ -18,8 +18,8 @@ cd stage-crew && uv venv --python 3.12 .venv && uv pip install --python .venv/bi
 # README diagrams: check each Mermaid block compiles before committing
 npx -y -p @mermaid-js/mermaid-cli@11 mmdc -i d.mmd -o d.png
 
-# regenerate the charts in docs/images/ from harness-two-ways/bench/data
-DEMO_REPO=$PWD python harness-two-ways/bench/charts.py
+# regenerate the charts in docs/images/ (needs DEMO_REPO=<repo root> and BENCH=<dir with runs/, thumbs/, hard/>, not in the repo)
+python harness-two-ways/bench/charts.py
 ```
 
 Needs `OPENAI_API_KEY` (both), `MEM0_API_KEY` (toolbox memory cells), ffmpeg, PortAudio (stage-crew).
